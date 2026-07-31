@@ -21,6 +21,99 @@ df = load_data()
 st.markdown(
     """
     <style>
+        header[data-testid="stHeader"],
+        div[data-testid="stToolbar"],
+        div[data-testid="stStatusWidget"],
+        #MainMenu,
+        footer {
+            visibility: hidden;
+            height: 0;
+        }
+
+        button[kind="header"] {
+            display: none;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            padding: 0.2rem 0 1.1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .page-header h1 {
+            color: white;
+            margin: 0.12rem 0 0;
+            font-size: 2.65rem;
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+        }
+
+        .page-header p {
+            color: var(--muted);
+            margin: 0.65rem 0 0;
+            max-width: 52rem;
+            font-size: 0.96rem;
+            line-height: 1.55;
+        }
+
+        .page-kicker {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .page-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.55rem;
+        }
+
+        .meta-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.42rem 0.72rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 0.84rem;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """
+    <div class="page-header">
+        <div>
+            <div class="page-kicker">Titanic EDA Dashboard</div>
+            <h1>Passenger survival, reimagined</h1>
+            <p>
+                Explore how class, age, fare, gender, and embarkation shaped outcomes across the
+                Titanic manifest with a cleaner, more polished dashboard experience.
+            </p>
+        </div>
+        <div class="page-meta">
+            <span class="meta-chip">Cleaned dataset</span>
+            <span class="meta-chip">Interactive filters</span>
+            <span class="meta-chip">Plotly visuals</span>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """
+    <style>
         :root {
             --bg: #0f172a;
             --panel: rgba(15, 23, 42, 0.72);
@@ -49,18 +142,19 @@ st.markdown(
         }
 
         .hero {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(245, 158, 11, 0.12));
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 28px;
-            padding: 1.5rem 1.75rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(245, 158, 11, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 24px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.9rem;
+            box-shadow: 0 16px 42px rgba(0, 0, 0, 0.18);
             backdrop-filter: blur(10px);
         }
 
         .eyebrow {
             text-transform: uppercase;
             letter-spacing: 0.24em;
-            font-size: 0.75rem;
+            font-size: 0.71rem;
             color: var(--accent);
             font-weight: 700;
             margin-bottom: 0.35rem;
@@ -69,15 +163,15 @@ st.markdown(
         .hero h1 {
             color: white;
             margin: 0;
-            font-size: 2.25rem;
-            line-height: 1.1;
+            font-size: 1.65rem;
+            line-height: 1.08;
         }
 
         .hero p {
-            margin: 0.75rem 0 0;
+            margin: 0.55rem 0 0;
             color: var(--muted);
-            max-width: 62rem;
-            font-size: 1rem;
+            max-width: 58rem;
+            font-size: 0.93rem;
         }
 
         .metric-card, .info-card {
@@ -156,20 +250,104 @@ st.markdown(
         }
 
         div[data-testid="stMetric"] {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 22px;
             padding: 0.9rem 1rem;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+            min-height: 102px;
         }
 
         div[data-testid="stMetric"] label {
             color: var(--muted) !important;
         }
 
+        div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+            font-size: 1.7rem;
+        }
+
+        div[data-testid="stMetric"] [data-testid="stMetricDelta"] {
+            color: var(--muted) !important;
+        }
+
         .stDataFrame, .stPlotlyChart {
             border-radius: 18px;
             overflow: hidden;
+        }
+
+        [data-testid="stSidebar"] {
+            background:
+                radial-gradient(circle at top, rgba(56, 189, 248, 0.16), transparent 30%),
+                linear-gradient(180deg, rgba(6, 12, 24, 0.98), rgba(10, 16, 31, 0.94));
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        [data-testid="stSidebar"] > div:first-child {
+            padding-top: 1.1rem;
+        }
+
+        .sidebar-header {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 22px;
+            padding: 1rem 1rem 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-header h2 {
+            margin: 0;
+            color: white;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar-header p {
+            margin: 0.45rem 0 0;
+            color: var(--muted);
+            font-size: 0.86rem;
+            line-height: 1.45;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stSidebar"] label {
+            color: var(--text) !important;
+        }
+
+        [data-testid="stSidebar"] [data-baseweb="select"],
+        [data-testid="stSidebar"] [data-baseweb="select"] > div,
+        [data-testid="stSidebar"] [data-baseweb="input"] {
+            background-color: rgba(255, 255, 255, 0.04) !important;
+            border-color: rgba(255, 255, 255, 0.10) !important;
+            color: white !important;
+            border-radius: 14px !important;
+        }
+
+        [data-testid="stSidebar"] [data-baseweb="tag"] {
+            background: rgba(56, 189, 248, 0.18);
+            color: white;
+        }
+
+        .chart-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 22px;
+            padding: 0.9rem 1rem 0.55rem;
+            margin-bottom: 0.95rem;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+        }
+
+        .chart-title {
+            color: white;
+            font-size: 1.02rem;
+            font-weight: 750;
+            margin: 0;
+        }
+
+        .chart-subtitle {
+            color: var(--muted);
+            font-size: 0.86rem;
+            margin: 0.28rem 0 0.6rem;
+            line-height: 1.45;
         }
     </style>
     """,
@@ -180,16 +358,16 @@ st.markdown(
 st.markdown(
     """
     <div class="hero">
-        <div class="eyebrow">Titanic Exploratory Dashboard</div>
-        <h1>Elegant survival insights from the Titanic passenger manifest</h1>
+        <div class="eyebrow">Snapshot</div>
+        <h1>Quick look at Titanic survival patterns</h1>
         <p>
-            Explore how class, gender, age, fare, and embarkation influenced survival outcomes.
-            The layout is built for quick scanning, crisp visuals, and a more premium presentation.
+            Use the filters below to narrow the dataset, then compare the KPI cards and charts
+            for survival differences across class, age, fare, gender, and embarkation.
         </p>
         <div class="pill-row">
-            <span class="pill">📊 Interactive filters</span>
-            <span class="pill">✨ Polished visuals</span>
-            <span class="pill">🧭 Faster insight discovery</span>
+            <span class="pill">📊 Filters</span>
+            <span class="pill">⚡ KPI cards</span>
+            <span class="pill">📈 Charts</span>
         </div>
     </div>
     """,
@@ -197,8 +375,15 @@ st.markdown(
 )
 
 
-st.sidebar.title("Filters")
-st.sidebar.caption("Refine the passenger set to explore different survival patterns.")
+st.sidebar.markdown(
+    """
+    <div class="sidebar-header">
+        <h2>Filters</h2>
+        <p>Refine the passenger set to compare survival patterns across class, age, fare, gender, and embarkation.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 class_options = sorted(df["Pclass"].dropna().unique().tolist())
 sex_options = sorted(df["Sex"].dropna().unique().tolist())
@@ -265,7 +450,7 @@ if survival_options[selected_survival_label] is not None:
 if alone_only:
     filtered_df = filtered_df[filtered_df["Is_Alone"] == 1]
 
-st.markdown('<div class="section-title">Overview</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-title">Key Metrics</div>', unsafe_allow_html=True)
 
 total_passengers = len(filtered_df)
 survival_rate = filtered_df["Survived"].mean() * 100 if total_passengers else 0
@@ -290,10 +475,25 @@ if filtered_df.empty:
 plot_template = "plotly_dark"
 accent_colors = {0: "#f87171", 1: "#34d399"}
 
+
+def chart_block(title: str, subtitle: str) -> None:
+    st.markdown(
+        f"""
+        <div class="chart-card">
+            <div class="chart-title">{title}</div>
+            <div class="chart-subtitle">{subtitle}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 left, right = st.columns((1.15, 0.85), gap="large")
 
 with left:
-    st.markdown('<div class="section-title">Survival by Gender</div>', unsafe_allow_html=True)
+    chart_block(
+        "Survival by Gender",
+        "Grouped bars compare how many passengers survived versus did not survive within each gender.",
+    )
     fig_gender = px.histogram(
         filtered_df,
         x="Sex",
@@ -311,9 +511,15 @@ with left:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
+    fig_gender.update_traces(marker_line_width=0)
+    fig_gender.update_xaxes(title_text="")
+    fig_gender.update_yaxes(title_text="Passengers", gridcolor="rgba(255,255,255,0.08)")
     st.plotly_chart(fig_gender, use_container_width=True)
 
-    st.markdown('<div class="section-title">Age Distribution</div>', unsafe_allow_html=True)
+    chart_block(
+        "Age Distribution",
+        "Histogram plus box overlay shows how passenger ages are distributed by survival outcome.",
+    )
     fig_age = px.histogram(
         filtered_df,
         x="Age",
@@ -331,10 +537,16 @@ with left:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
+    fig_age.update_traces(marker_line_width=0, opacity=0.9)
+    fig_age.update_xaxes(title_text="Age", gridcolor="rgba(255,255,255,0.08)")
+    fig_age.update_yaxes(title_text="Passengers", gridcolor="rgba(255,255,255,0.08)")
     st.plotly_chart(fig_age, use_container_width=True)
 
 with right:
-    st.markdown('<div class="section-title">Fare vs Survival</div>', unsafe_allow_html=True)
+    chart_block(
+        "Fare vs Survival",
+        "Box plots compare the fare distribution for passengers who survived versus those who did not.",
+    )
     fig_fare = px.box(
         filtered_df,
         x="Survived",
@@ -351,9 +563,14 @@ with right:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
+    fig_fare.update_xaxes(title_text="Survival status", tickvals=[0, 1], ticktext=["Did not survive", "Survived"])
+    fig_fare.update_yaxes(title_text="Log fare", gridcolor="rgba(255,255,255,0.08)")
     st.plotly_chart(fig_fare, use_container_width=True)
 
-    st.markdown('<div class="section-title">Embarkation Patterns</div>', unsafe_allow_html=True)
+    chart_block(
+        "Embarkation Patterns",
+        "Grouped bars show survival counts across the three embarkation ports.",
+    )
     emb_df = (
         filtered_df.groupby(["Embarked", "Survived"], as_index=False)
         .size()
@@ -376,6 +593,8 @@ with right:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
+    fig_embarked.update_xaxes(title_text="Embarked port")
+    fig_embarked.update_yaxes(title_text="Passengers", gridcolor="rgba(255,255,255,0.08)")
     st.plotly_chart(fig_embarked, use_container_width=True)
 
 st.markdown("---")
